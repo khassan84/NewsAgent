@@ -1,9 +1,31 @@
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from newsagent.dates import from_struct_time, parse_date, to_utc
+from newsagent.dates import from_struct_time, parse_date, parse_relative_date, to_utc
+
+NOW = datetime(2026, 7, 26, 12, 0, tzinfo=timezone.utc)
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Today", NOW),
+        ("yesterday", NOW - timedelta(days=1)),
+        ("3 hours ago", NOW - timedelta(hours=3)),
+        ("2 days ago", NOW - timedelta(days=2)),
+        ("1 week ago", NOW - timedelta(weeks=1)),
+        ("Published 15 minutes ago", NOW - timedelta(minutes=15)),
+    ],
+)
+def test_relative_dates(text, expected):
+    assert parse_relative_date(text, now=NOW) == expected
+    assert parse_date(text, now=NOW) == expected
+
+
+def test_relative_parser_ignores_absolute_dates():
+    assert parse_relative_date("2026-07-20", now=NOW) is None
 
 
 def test_parse_naive_date_is_assumed_utc():
