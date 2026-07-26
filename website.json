@@ -1,0 +1,31 @@
+{
+  "date_range_days": 7,
+  "websites": [
+    {
+      "name": "CarDekho",
+      "url": "https://www.cardekho.com/india-car-news",
+      "type": "listing",
+      "selectors": {
+        "article": "div.card_news",
+        "title": "div.title a",
+        "link": "div.title a",
+        "date": ".dotlist span:last-child",
+        "summary": "p"
+      }
+    },
+    {
+      "name": "Autocar India",
+      "url": "https://www.autocarindia.com/car-news",
+      "type": "rss",
+      "rss_url": "https://www.autocarindia.com/rss/all"
+    },
+    {
+      "name": "Motor1",
+      "url": "https://www.motor1.com/news/",
+      "type": "rss",
+      "rss_url": "https://www.motor1.com/rss/news/all/"
+    }
+  ],
+  "keywords_boost": ["car", "suv", "ev", "electric", "maruti", "hyundai", "tata", "bmw", "audi"],
+  "exclude_keywords": ["bike", "motorcycle", "scooter"]
+}
